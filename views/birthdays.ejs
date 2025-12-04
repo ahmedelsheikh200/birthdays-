@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/birthdays.css">
+</head>
+<body>
+
+    <h1 class="title">Upcoming Birthdays 🎉</h1>
+
+    <% if (data.length === 0) { %>
+        <h2 class="empty">No birthdays found. Add someone to start 🎂</h2>
+    <% } else { %>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Birthday</th>
+                <th>Days Left</th>
+            </tr>
+
+            <% data.forEach((item, index) => { %>
+                <tr class="<%= index === 0 ? 'nearest' : '' %>">
+                    <td><%= item.name %></td>
+                    <td><%= item.date %></td>
+
+                    <% if (item.daysLeft === 0) { %>
+                        <td class="today">HBD 🎉🎂🎈</td>
+                    <% } else { %>
+                        <td><%= item.daysLeft %> days</td>
+                    <% } %>
+                </tr>
+            <% }) %>
+        </table>
+
+        <!-- Section showing nearest person -->
+        <div class="nearest-box">
+            <% if (data[0].daysLeft === 0) { %>
+                <h2>🎉 Today is <span><%= data[0].name %></span>'s Birthday! HBD 🎂🎈💖</h2>
+            <% } else { %>
+                <h2>⏳ The nearest birthday is for  
+                    <span><%= data[0].name %></span>  
+                    in <b><%= data[0].daysLeft %></b> days 🎁😊
+                </h2>
+            <% } %>
+        </div>
+
+    <% } %>
+
+    <div class="buttons">
+        <a href="/" class="btn">Back Home</a>
+        <a href="/add" class="btn">Add New Member</a>
+    </div>
+
+    
+    <footer>
+        Powered by <span>Ahmed Elsheikh mind</span> 🌟
+    </footer>
+
+</body>
+</html>
